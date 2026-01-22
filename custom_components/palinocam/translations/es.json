@@ -1,0 +1,73 @@
+{
+  "title": "Palinocam",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Seleccionar Método de Configuración",
+        "description": "Elige cómo quieres configurar la estación de polen.",
+        "data": {
+          "method": "Método de selección"
+        }
+      },
+      "select_station": {
+        "title": "Seleccionar Estación",
+        "description": "Elige una estación de monitoreo de polen de la lista.",
+        "data": {
+          "station": "Estación"
+        }
+      },
+      "coordinates": {
+        "title": "Seleccionar Ubicación",
+        "description": "Selecciona una ubicación en el mapa. Se seleccionará automáticamente la estación más cercana.",
+        "data": {
+          "location": "Ubicación"
+        }
+      },
+      "select_pollen": {
+        "title": "Seleccionar Tipos de Polen",
+        "description": "Elige qué tipos de polen monitorear para la estación {station}. Los tipos más alergénicos aparecen primero.",
+        "data": {
+          "pollen_types": "Tipos de polen"
+        }
+      }
+    },
+    "error": {
+      "invalid_station": "Estación seleccionada no válida.",
+      "no_data": "No hay datos de polen disponibles para esta estación.",
+      "cannot_connect": "No se puede conectar a la API de Palinocam.",
+      "no_station_found": "No se encontró una estación cercana.",
+      "invalid_location": "Por favor, selecciona una ubicación válida.",
+      "no_pollen_selected": "Por favor, selecciona al menos un tipo de polen."
+    },
+    "abort": {
+      "already_configured": "Esta estación ya está configurada."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configurar Tipos de Polen",
+        "description": "Selecciona qué tipos de polen monitorear.",
+        "data": {
+          "pollen_types": "Tipos de polen"
+        }
+      }
+    },
+    "error": {
+      "no_pollen_selected": "Por favor, selecciona al menos un tipo de polen."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pollen": {
+        "name": "{pollen_type}"
+      },
+      "allergy_risk": {
+        "name": "Riesgo de Alergia"
+      },
+      "last_update": {
+        "name": "Última Actualización"
+      }
+    }
+  }
+}

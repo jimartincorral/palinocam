@@ -1,0 +1,73 @@
+{
+  "title": "Palinocam",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select Configuration Method",
+        "description": "Choose how you want to configure the pollen station.",
+        "data": {
+          "method": "Selection method"
+        }
+      },
+      "select_station": {
+        "title": "Select Station",
+        "description": "Choose a pollen monitoring station from the list.",
+        "data": {
+          "station": "Station"
+        }
+      },
+      "coordinates": {
+        "title": "Select Location",
+        "description": "Select a location on the map. The nearest monitoring station will be automatically selected.",
+        "data": {
+          "location": "Location"
+        }
+      },
+      "select_pollen": {
+        "title": "Select Pollen Types",
+        "description": "Choose which pollen types to monitor for station {station}. The most allergenic types are listed first.",
+        "data": {
+          "pollen_types": "Pollen types"
+        }
+      }
+    },
+    "error": {
+      "invalid_station": "Invalid station selected.",
+      "no_data": "No pollen data available for this station.",
+      "cannot_connect": "Unable to connect to the Palinocam API.",
+      "no_station_found": "Could not find a nearby station.",
+      "invalid_location": "Please select a valid location.",
+      "no_pollen_selected": "Please select at least one pollen type."
+    },
+    "abort": {
+      "already_configured": "This station is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Configure Pollen Types",
+        "description": "Select which pollen types to monitor.",
+        "data": {
+          "pollen_types": "Pollen types"
+        }
+      }
+    },
+    "error": {
+      "no_pollen_selected": "Please select at least one pollen type."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pollen": {
+        "name": "{pollen_type}"
+      },
+      "allergy_risk": {
+        "name": "Allergy Risk"
+      },
+      "last_update": {
+        "name": "Last Update"
+      }
+    }
+  }
+}
