@@ -1,5 +1,9 @@
 # Palinocam - Madrid Pollen Network for Home Assistant
 
+<p align="center">
+  <img src="icon.png" alt="Palinocam Logo" width="200" height="200">
+</p>
+
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
