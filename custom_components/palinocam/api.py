@@ -17,6 +17,7 @@ from typing import Any
 import aiohttp
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
+from homeassistant.util import dt as dt_util
 
 from .const import API_MEASUREMENTS_URL, API_STATIONS_URL
 
@@ -241,6 +242,9 @@ class PalinocamApiClient:
             date_str = reading.get("fecha_lectura", "")
             try:
                 date = datetime.strptime(date_str.split(".")[0], "%Y-%m-%d %H:%M:%S")
+                # Add Madrid timezone info (data is from Community of Madrid)
+                madrid_tz = dt_util.get_time_zone("Europe/Madrid")
+                date = date.replace(tzinfo=madrid_tz)
             except (ValueError, AttributeError):
                 continue
 
