@@ -7,9 +7,6 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jimartincorral&category=Integrations&repository=https%3A%2F%2Fgithub.com%2Fjimartincorral%2Fpalinocam)
-[![Open your Home Assistant instance and show an integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=palinocam)
-
 
 A Home Assistant integration for monitoring pollen levels from the **Red Palinocam** (Palynological Network of the Community of Madrid, Spain).
 
@@ -45,12 +42,22 @@ A Home Assistant integration for monitoring pollen levels from the **Red Palinoc
 
 ### HACS (Recommended)
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jimartincorral&category=Integrations&repository=https%3A%2F%2Fgithub.com%2Fjimartincorral%2Fpalinocam)
+
+1. Click the badge above to open the repository in HACS.
+2. Click "Download".
+3. Restart Home Assistant.
+
+<details>
+<summary>Manual HACS Installation</summary>
+
 1. Open HACS in Home Assistant
 2. Click the three dots in the top right corner
 3. Select "Custom repositories"
 4. Add this repository URL with category "Integration"
 5. Click "Install"
 6. Restart Home Assistant
+</details>
 
 ### Manual Installation
 
@@ -59,9 +66,11 @@ A Home Assistant integration for monitoring pollen levels from the **Red Palinoc
 
 ## Configuration
 
-1. Go to **Settings** → **Devices & Services**
-2. Click **+ Add Integration**
-3. Search for "Palinocam"
+[![Open your Home Assistant instance and show an integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=palinocam)
+
+1. Click the badge above to add the Palinocam integration.
+2. Alternatively, go to **Settings** → **Devices & Services** and click **+ Add Integration**.
+3. Search for "Palinocam".
 4. Choose your configuration method:
    - **Select from list**: Pick a station from the dropdown
    - **Use coordinates**: Click on the map to auto-select the nearest station
