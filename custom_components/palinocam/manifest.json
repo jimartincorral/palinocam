@@ -1,13 +1,13 @@
 {
   "domain": "palinocam",
   "name": "Palinocam - Madrid Pollen Network",
-  "codeowners": [],
+  "codeowners": ["@jimartincorral"],
   "config_flow": true,
   "dependencies": [],
-  "documentation": "https://github.com/your-username/palinocam",
+  "documentation": "https://github.com/jimartincorral/palinocam",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/your-username/palinocam/issues",
+  "issue_tracker": "https://github.com/jimartincorral/palinocam/issues",
   "loggers": [
     "custom_components.palinocam"
   ],
