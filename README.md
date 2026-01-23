@@ -7,6 +7,10 @@
 [![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://github.com/hacs/integration)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=jimartincorral&category=Integrations&repository=https%3A%2F%2Fgithub.com%2Fjimartincorral%2Fpalinocam)
+[![Open your Home Assistant instance and show an integration.](https://my.home-assistant.io/badges/integration.svg)](https://my.home-assistant.io/redirect/integration/?domain=palinocam)
+
+
 A Home Assistant integration for monitoring pollen levels from the **Red Palinocam** (Palynological Network of the Community of Madrid, Spain).
 
 ## Features
