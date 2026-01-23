@@ -68,6 +68,11 @@
       "last_update": {
         "name": "Last Update"
       }
+    },
+    "button": {
+      "update_button": {
+        "name": "Update Data"
+      }
     }
   }
 }

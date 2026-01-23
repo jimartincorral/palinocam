@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-01-23
+
+### Added
+- **Update Button**: Added a new button entity to manually trigger a data update from the API.
+
+### Fixed
+- **Unavailable Sensors**: Fixed a crash caused by comparing timezone-aware timestamps (from the API) with timezone-naive timestamps (system time). Sensors now correctly handle timezone-aware dates.
+
 ## [1.0.1] - 2026-01-23
 
 ### Fixed

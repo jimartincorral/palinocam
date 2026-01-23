@@ -10,7 +10,7 @@ from homeassistant.const import Platform
 DOMAIN: Final = "palinocam"
 
 # Platforms
-PLATFORMS: Final = [Platform.SENSOR]
+PLATFORMS: Final = [Platform.SENSOR, Platform.BUTTON]
 
 # API endpoints - Madrid Open Data Portal (direct URLs, avoiding redirects)
 API_STATIONS_URL: Final = (

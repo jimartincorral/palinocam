@@ -81,8 +81,19 @@ class PalinocamDataUpdateCoordinator(DataUpdateCoordinator[StationData | None]):
         """Get the age of the data in days."""
         if self.last_reading_date is None:
             return None
-        now = dt_util.now().replace(tzinfo=None)
-        delta = now - self.last_reading_date
+        
+        # current time (aware)
+        now = dt_util.now()
+        
+        # Ensure last_reading_date is aware for comparison
+        last_reading = self.last_reading_date
+        if last_reading.tzinfo is None:
+            # Fallback for old cached data if it exists
+            # We assume it's in the system local timezone or Madrid time
+            madrid_tz = dt_util.get_time_zone("Europe/Madrid")
+            last_reading = last_reading.replace(tzinfo=madrid_tz)
+
+        delta = now - last_reading
         return delta.total_seconds() / 86400  # Convert to days
 
     @property
