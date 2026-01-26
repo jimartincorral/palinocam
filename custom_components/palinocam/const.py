@@ -24,8 +24,42 @@ API_MEASUREMENTS_URL: Final = (
     "db5e3952-57f5-40f3-bb1d-906eb17aebb1/download/mediciones_polen.json"
 )
 
-# Update interval (8 hours as requested)
+# Prediction image URL template
+# Format: YYYYMMDD_prediccion_{pollen_type}.png
+# Available pollen types vary by season
+PREDICTION_IMAGE_URL: Final = (
+    "https://www.comunidad.madrid/sites/default/files/doc/sanidad/pole/"
+    "{date}_prediccion_{pollen_type}.png"
+)
+
+# Pollen types that have prediction images (Spanish URL slug -> display name)
+PREDICTION_POLLEN_TYPES: Final = {
+    "cupresaceas": "Cupresáceas/Taxáceas",
+    "gramineas": "Gramíneas",
+    "olivo": "Olivo",
+    "platano": "Plátano de paseo",
+    "plantago": "Plantago",
+}
+
+# Station order in prediction images (top to bottom)
+# Maps to the row index in the image
+PREDICTION_STATION_ORDER: Final = [
+    "ALCA",  # Alcalá de Henares
+    "ALCO",  # Alcobendas
+    "ARAN",  # Aranjuez
+    "VILL",  # Collado Villalba
+    "COSL",  # Coslada
+    "GETA",  # Getafe
+    "ROZA",  # Las Rozas
+    "ALER",  # Madrid - Bº Salamanca
+    "FACF",  # Madrid - C. Universitaria
+]
+
+# Note: AYTM (Arganzuela) and LEGA (Leganés) are not in the prediction images
+
+# Update intervals
 UPDATE_INTERVAL_HOURS: Final = 8
+PREDICTION_UPDATE_INTERVAL_HOURS: Final = 4  # Predictions update more frequently
 
 # Configuration keys
 CONF_STATION: Final = "station"
@@ -291,6 +325,22 @@ DEFAULT_POLLEN_TYPES: Final = [
 LEVEL_NAMES: Final = {
     "es": ["Nulo", "Bajo", "Moderado", "Alto", "Muy alto"],
     "en": ["None", "Low", "Moderate", "High", "Very High"],
+}
+
+# Prediction levels (from images) - note: different from measurement levels
+# Images use: Bajo, Medio, Alto, Muy Alto (no "Nulo")
+PREDICTION_LEVEL_NAMES: Final = {
+    "es": ["Bajo", "Medio", "Alto", "Muy Alto"],
+    "en": ["Low", "Medium", "High", "Very High"],
+}
+
+# Prediction level colors (RGB ranges for detection from images)
+# Green = Bajo/Low, Yellow = Medio/Medium, Orange = Alto/High, Red = Muy Alto/Very High
+PREDICTION_COLORS: Final = {
+    "bajo": {"r": (0, 150), "g": (128, 255), "b": (0, 100)},      # Green
+    "medio": {"r": (200, 255), "g": (200, 255), "b": (0, 100)},   # Yellow
+    "alto": {"r": (200, 255), "g": (100, 180), "b": (0, 100)},    # Orange
+    "muy_alto": {"r": (180, 255), "g": (0, 100), "b": (0, 100)},  # Red
 }
 
 

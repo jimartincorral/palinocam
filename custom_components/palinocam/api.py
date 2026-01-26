@@ -238,24 +238,45 @@ class PalinocamApiClient:
             if station_code and code != station_code:
                 continue
 
-            # Parse date
+            # Parse date - handle format "YYYY-MM-DD HH:MM:SS.S" from API
             date_str = reading.get("fecha_lectura", "")
+            if not date_str:
+                _LOGGER.debug("Skipping reading with empty date for station %s", code)
+                continue
+
             try:
-                date = datetime.strptime(date_str.split(".")[0], "%Y-%m-%d %H:%M:%S")
+                # Remove milliseconds (.0) if present
+                date_str_clean = date_str.split(".")[0] if "." in date_str else date_str
+                date = datetime.strptime(date_str_clean, "%Y-%m-%d %H:%M:%S")
                 # Add Madrid timezone info (data is from Community of Madrid)
                 madrid_tz = dt_util.get_time_zone("Europe/Madrid")
                 date = date.replace(tzinfo=madrid_tz)
-            except (ValueError, AttributeError):
+            except (ValueError, AttributeError) as err:
+                _LOGGER.warning(
+                    "Failed to parse date '%s' for station %s: %s",
+                    date_str,
+                    code,
+                    err,
+                )
                 continue
 
             pollen_type = reading.get("tipo_polinico", "")
             if not pollen_type:
+                _LOGGER.debug("Skipping reading with empty pollen type for station %s", code)
                 continue
 
             # Parse grains value
+            grains_raw = reading.get("granos_de_polen_x_metro_cubico", 0)
             try:
-                grains = int(reading.get("granos_de_polen_x_metro_cubico", 0))
-            except (ValueError, TypeError):
+                grains = int(grains_raw)
+            except (ValueError, TypeError) as err:
+                _LOGGER.debug(
+                    "Failed to parse grains value '%s' for %s/%s, defaulting to 0: %s",
+                    grains_raw,
+                    code,
+                    pollen_type,
+                    err,
+                )
                 grains = 0
 
             # Initialize station if not exists
@@ -297,6 +318,14 @@ class PalinocamApiClient:
             len(result),
             sum(len(s.readings) for s in result.values()),
         )
+
+        # Log which stations were found (helps debug missing stations)
+        if station_code and station_code not in result:
+            _LOGGER.warning(
+                "Station %s not found in API response. Available stations: %s",
+                station_code,
+                list(stations.keys()) if stations else "none",
+            )
 
         return result
 

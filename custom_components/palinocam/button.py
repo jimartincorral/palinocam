@@ -23,7 +23,7 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Palinocam button from a config entry."""
-    coordinator: PalinocamDataUpdateCoordinator = entry.runtime_data
+    coordinator: PalinocamDataUpdateCoordinator = entry.runtime_data["coordinator"]
     station_code = entry.data.get(CONF_STATION)
     station_name = entry.data.get(CONF_STATION_NAME, station_code)
 

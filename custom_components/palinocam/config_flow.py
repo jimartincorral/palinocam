@@ -306,15 +306,11 @@ class PalinocamConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         config_entry: config_entries.ConfigEntry,
     ) -> OptionsFlow:
         """Get the options flow handler."""
-        return PalinocamOptionsFlow(config_entry)
+        return PalinocamOptionsFlow()
 
 
 class PalinocamOptionsFlow(OptionsFlow):
     """Handle options flow for Palinocam."""
-
-    def __init__(self, config_entry: config_entries.ConfigEntry) -> None:
-        """Initialize options flow."""
-        self.config_entry = config_entry
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None

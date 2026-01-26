@@ -58,6 +58,7 @@ class PalinocamDataUpdateCoordinator(DataUpdateCoordinator[StationData | None]):
         
         # Track data freshness
         self._last_successful_fetch: datetime | None = None
+        self._last_api_contact: datetime | None = None  # When we last reached the API successfully
         self._last_api_error: str | None = None
         self._consecutive_failures: int = 0
 
@@ -143,23 +144,29 @@ class PalinocamDataUpdateCoordinator(DataUpdateCoordinator[StationData | None]):
         try:
             data = await self.api.async_get_station_data(self.station_code)
 
+            # We successfully contacted the API (even if no data for our station)
+            self._last_api_contact = dt_util.now()
+
             if data is None:
-                _LOGGER.info(
-                    "No data returned for station %s (this is normal on weekends/off-season)",
+                _LOGGER.warning(
+                    "Station %s not found in API response. This could mean the station "
+                    "code is incorrect or the station is temporarily unavailable.",
                     self.station_code,
                 )
                 # Return previous data if available
                 if self.data is not None:
-                    _LOGGER.debug(
-                        "Using cached data from %s", self.data.last_reading_date
+                    _LOGGER.info(
+                        "Using cached data from %s for station %s",
+                        self.data.last_reading_date,
+                        self.station_code,
                     )
                     return self.data
                 # No cached data either
-                self._last_api_error = "No data available"
+                self._last_api_error = f"Station {self.station_code} not found in API"
                 self._consecutive_failures += 1
                 raise UpdateFailed(f"No data available for station {self.station_code}")
 
-            # Success - reset error tracking
+            # Success - we have new data
             self._last_successful_fetch = dt_util.now()
             self._last_api_error = None
             self._consecutive_failures = 0
@@ -280,6 +287,11 @@ class PalinocamDataUpdateCoordinator(DataUpdateCoordinator[StationData | None]):
             "last_successful_fetch": (
                 self._last_successful_fetch.isoformat()
                 if self._last_successful_fetch
+                else None
+            ),
+            "last_api_contact": (
+                self._last_api_contact.isoformat()
+                if self._last_api_contact
                 else None
             ),
             "last_api_error": self._last_api_error,
