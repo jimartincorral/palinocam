@@ -13,6 +13,7 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import ATTRIBUTION, CONF_STATION, CONF_STATION_NAME, DOMAIN
 from .coordinator import PalinocamDataUpdateCoordinator
+from .prediction_coordinator import PredictionCoordinator
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -23,7 +24,9 @@ async def async_setup_entry(
     async_add_entities: AddEntitiesCallback,
 ) -> None:
     """Set up Palinocam button from a config entry."""
-    coordinator: PalinocamDataUpdateCoordinator = entry.runtime_data["coordinator"]
+    data = entry.runtime_data
+    coordinator: PalinocamDataUpdateCoordinator = data["coordinator"]
+    prediction_coordinator: PredictionCoordinator | None = data.get("prediction_coordinator")
     station_code = entry.data.get(CONF_STATION)
     station_name = entry.data.get(CONF_STATION_NAME, station_code)
 
@@ -31,6 +34,7 @@ async def async_setup_entry(
         [
             PalinocamUpdateButton(
                 coordinator=coordinator,
+                prediction_coordinator=prediction_coordinator,
                 station_code=station_code,
                 station_name=station_name,
             )
@@ -49,11 +53,13 @@ class PalinocamUpdateButton(
     def __init__(
         self,
         coordinator: PalinocamDataUpdateCoordinator,
+        prediction_coordinator: PredictionCoordinator | None,
         station_code: str,
         station_name: str,
     ) -> None:
         """Initialize the button."""
         super().__init__(coordinator)
+        self._prediction_coordinator = prediction_coordinator
         self._station_code = station_code
         self._station_name = station_name
         
@@ -74,5 +80,12 @@ class PalinocamUpdateButton(
         )
 
     async def async_press(self) -> None:
-        """Press the button."""
+        """Press the button to refresh all data."""
+        _LOGGER.debug("Update button pressed, refreshing all data")
+        
+        # Refresh main measurement data
         await self.coordinator.async_request_refresh()
+        
+        # Also refresh prediction data if available
+        if self._prediction_coordinator:
+            await self._prediction_coordinator.async_request_refresh()
