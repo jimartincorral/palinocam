@@ -70,7 +70,9 @@ async def async_setup_entry(
     # Get coordinators from runtime_data
     data = entry.runtime_data
     coordinator: PalinocamDataUpdateCoordinator = data["coordinator"]
-    prediction_coordinator: PredictionCoordinator | None = data.get("prediction_coordinator")
+    prediction_coordinator: PredictionCoordinator | None = data.get(
+        "prediction_coordinator"
+    )
 
     station_code = entry.data.get(CONF_STATION)
     station_name = entry.data.get(CONF_STATION_NAME, station_code)
@@ -121,7 +123,7 @@ async def async_setup_entry(
             "Setting up prediction sensors for station %s",
             station_name,
         )
-        
+
         # Create a prediction sensor for each available pollen type
         for pollen_slug, pollen_name in PREDICTION_POLLEN_TYPES.items():
             entities.append(
@@ -142,7 +144,9 @@ async def async_setup_entry(
     async_add_entities(entities)
 
 
-class PalinocamBaseSensor(CoordinatorEntity[PalinocamDataUpdateCoordinator], SensorEntity):
+class PalinocamBaseSensor(
+    CoordinatorEntity[PalinocamDataUpdateCoordinator], SensorEntity
+):
     """Base class for Palinocam sensors."""
 
     _attr_has_entity_name = True
@@ -172,7 +176,7 @@ class PalinocamBaseSensor(CoordinatorEntity[PalinocamDataUpdateCoordinator], Sen
     @property
     def available(self) -> bool:
         """Return True if entity is available.
-        
+
         We keep sensors available even with stale data, since Palinocam
         only updates Monday-Friday and has off-season periods.
         """
@@ -218,7 +222,7 @@ class PalinocamPollenSensor(PalinocamBaseSensor):
         """Return additional state attributes."""
         reading = self._get_reading()
         pollen_info = POLLEN_TYPES.get(self._pollen_type, {})
-        
+
         # Get freshness info from coordinator
         freshness = self.coordinator.get_freshness_attributes()
 
@@ -300,7 +304,7 @@ class PalinocamAllergyRiskSensor(PalinocamBaseSensor):
         """Return additional state attributes."""
         # Get freshness info from coordinator
         freshness = self.coordinator.get_freshness_attributes()
-        
+
         base_attrs = {
             "station": self._station_name,
             "station_code": self._station_code,
@@ -428,7 +432,7 @@ class PalinocamLastUpdateSensor(PalinocamBaseSensor):
 
 class PalinocamPredictionSensor(CoordinatorEntity[PredictionCoordinator], SensorEntity):
     """Sensor for pollen predictions (today and tomorrow).
-    
+
     Shows the predicted level for a specific pollen type based on
     daily prediction images from the Madrid Health Department.
     """
@@ -473,7 +477,7 @@ class PalinocamPredictionSensor(CoordinatorEntity[PredictionCoordinator], Sensor
     @property
     def available(self) -> bool:
         """Return True if entity is available.
-        
+
         We keep prediction sensors available even without data, since:
         - Predictions may not be available for all pollen types (seasonal)
         - First fetch may fail but will retry
@@ -494,15 +498,17 @@ class PalinocamPredictionSensor(CoordinatorEntity[PredictionCoordinator], Sensor
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return additional state attributes including tomorrow's prediction."""
         prediction = self.coordinator.get_station_prediction(self._pollen_slug)
-        
+
         base_attrs: dict[str, Any] = {
             "pollen_type_es": self._pollen_name,
-            "pollen_type_en": POLLEN_TYPES.get(self._pollen_name, {}).get("en", self._pollen_name),
+            "pollen_type_en": POLLEN_TYPES.get(self._pollen_name, {}).get(
+                "en", self._pollen_name
+            ),
             "station": self._station_name,
             "station_code": self._station_code,
             "source": "daily_prediction_image",
         }
-        
+
         if prediction is None:
             return {
                 **base_attrs,
@@ -510,28 +516,32 @@ class PalinocamPredictionSensor(CoordinatorEntity[PredictionCoordinator], Sensor
                 "tomorrow": None,
                 "prediction_date": None,
             }
-        
+
         # Today's prediction
         if prediction.today:
-            base_attrs["today"] = prediction.today.level_name_en
+            base_attrs["today_level_en"] = prediction.today.level_name_en
             base_attrs["today_level_es"] = prediction.today.level_name_es
-            base_attrs["today_numeric"] = prediction.today.level_numeric
+            base_attrs["today_numeric_state"] = prediction.today.level_numeric
         else:
-            base_attrs["today"] = None
-        
+            base_attrs["today_level_en"] = None
+            base_attrs["today_level_es"] = None
+            base_attrs["today_numeric_state"] = None
+
         # Tomorrow's prediction
         if prediction.tomorrow:
-            base_attrs["tomorrow"] = prediction.tomorrow.level_name_en
+            base_attrs["tomorrow_level_en"] = prediction.tomorrow.level_name_en
             base_attrs["tomorrow_level_es"] = prediction.tomorrow.level_name_es
-            base_attrs["tomorrow_numeric"] = prediction.tomorrow.level_numeric
+            base_attrs["tomorrow_numeric_state"] = prediction.tomorrow.level_numeric
         else:
-            base_attrs["tomorrow"] = None
-        
+            base_attrs["tomorrow_level_en"] = None
+            base_attrs["tomorrow_level_es"] = None
+            base_attrs["tomorrow_numeric_state"] = None
+
         # Prediction date
         base_attrs["prediction_date"] = prediction.prediction_date.isoformat()
-        
+
         # Get freshness info from coordinator
         freshness = self.coordinator.get_freshness_attributes()
         base_attrs["last_prediction_fetch"] = freshness.get("last_prediction_fetch")
-        
+
         return base_attrs
